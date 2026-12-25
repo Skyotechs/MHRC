@@ -83,7 +83,6 @@
     }
     .cat-card:hover { background: var(--gray-50); }
     .cat-card-title { font-weight: 700; font-size: 1rem; color: var(--gray-900); margin-bottom: .4rem; display: flex; align-items: center; gap: .5rem; }
-    .cat-card-icon { font-size: 1.1rem; }
     .cat-card-desc { font-size: .875rem; color: var(--gray-500); margin-bottom: .75rem; line-height: 1.5; }
     .cat-card-link { font-size: .875rem; font-weight: 600; color: var(--blue); display: inline-flex; align-items: center; gap: .25rem; }
     .cat-card-link svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -213,7 +212,6 @@ const CATEGORIES = [
   {
     id: 'getting-started',
     name: 'Getting Started',
-    icon: '🚀',
     desc: 'Tools, tips, and tricks for a successful rollout',
     articles: [
       {
@@ -336,7 +334,6 @@ const CATEGORIES = [
   {
     id: 'account-setup',
     name: 'Account & Setup',
-    icon: '⚙️',
     desc: 'Manage your agency profile, branding, and billing',
     articles: [
       {
@@ -422,7 +419,6 @@ const CATEGORIES = [
   {
     id: 'rig-checks',
     name: 'Rig Checks',
-    icon: '📋',
     desc: 'Complete, review, and track vehicle rig checks',
     articles: [
       {
@@ -516,7 +512,6 @@ const CATEGORIES = [
   {
     id: 'deficiencies',
     name: 'Deficiencies & Approvals',
-    icon: '⚠️',
     desc: 'Flag issues and manage the approval workflow',
     articles: [
       {
@@ -595,7 +590,6 @@ const CATEGORIES = [
   {
     id: 'fleet',
     name: 'Fleet & Trucks',
-    icon: '🚑',
     desc: 'Track vehicles, inspections, and certifications',
     articles: [
       {
@@ -661,7 +655,6 @@ const CATEGORIES = [
   {
     id: 'inventory',
     name: 'Inventory',
-    icon: '📦',
     desc: 'Monitor supplies across your locations',
     articles: [
       {
@@ -743,7 +736,6 @@ const CATEGORIES = [
   {
     id: 'users-roles',
     name: 'Users & Roles',
-    icon: '👥',
     desc: 'Add crew, assign roles, and manage access',
     articles: [
       {
@@ -839,7 +831,6 @@ const CATEGORIES = [
   {
     id: 'templates',
     name: 'Checklist Templates',
-    icon: '📝',
     desc: 'Build and edit the checklists your crew uses',
     articles: [
       {
@@ -904,7 +895,6 @@ const CATEGORIES = [
   {
     id: 'mobile-app',
     name: 'Mobile App',
-    icon: '📱',
     desc: 'Get the iOS and Android app set up',
     articles: [
       {
@@ -968,7 +958,6 @@ const CATEGORIES = [
   {
     id: 'reports',
     name: 'Reports & Exports',
-    icon: '📊',
     desc: 'Download and export your data',
     articles: [
       {
@@ -1044,7 +1033,6 @@ const CATEGORIES = [
   {
     id: 'faq',
     name: 'FAQs',
-    icon: '❓',
     desc: 'Common questions answered',
     articles: [
       {
@@ -1167,7 +1155,7 @@ function renderHub(app) {
         <div class="cat-grid">
           ${CATEGORIES.map(c => `
             <div class="cat-card" onclick="navigate('${c.id}')">
-              <div class="cat-card-title"><span class="cat-card-icon">${c.icon}</span>${c.name}</div>
+              <div class="cat-card-title">${c.name}</div>
               <div class="cat-card-desc">${c.desc}</div>
               <span class="cat-card-link">See more <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
             </div>
@@ -1184,7 +1172,7 @@ function renderSidebar(activeCatId) {
       <div class="sidebar-title">All Topics</div>
       ${CATEGORIES.map(c => `
         <div class="sidebar-item ${c.id === activeCatId ? 'active' : ''}" onclick="navigate('${c.id}')">
-          <span>${c.icon} ${c.name}</span>
+          <span>${c.name}</span>
           <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
       `).join('')}
@@ -1197,7 +1185,7 @@ function renderCategory(app, cat) {
     <div class="layout">
       ${renderSidebar(cat.id)}
       <main class="cat-view">
-        <h1>${cat.icon} ${cat.name}</h1>
+        <h1>${cat.name}</h1>
         <p class="cat-desc">${cat.desc}</p>
         <ul class="article-list">
           ${cat.articles.map(a => `
@@ -1256,7 +1244,7 @@ function renderSearch(app, query) {
       ${results.map(r => `
         <div class="search-result-item" onclick="navigate('${r.cat.id}/${r.art.id}')">
           <h3>${r.art.title}</h3>
-          <p>${r.cat.icon} ${r.cat.name}</p>
+          <p>${r.cat.name}</p>
         </div>
       `).join('')}
     </div>
